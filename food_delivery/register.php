@@ -10,9 +10,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt = $pdo->prepare("INSERT INTO users(username, password, role) VALUES(?, ?, ?)");
     try {
         $stmt->execute([$u, $p, $r]);
-        $message = "✅ Đăng ký thành công! <a href='login.php'>Đăng nhập</a>";
+        $message = "Đăng ký thành công! <a href='login.php'>Đăng nhập</a>";
     } catch (PDOException $e) {
-        $message = "❌ Username đã tồn tại";
+        $message = "Username đã tồn tại";
     }
 }
 ?>
@@ -44,16 +44,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
 
 <div class="register-form">
-  <h3 class="text-center mb-4">📝 Đăng ký tài khoản</h3>
+  <h3 class="text-center mb-4">Đăng ký tài khoản</h3>
 
   <?php if ($message): ?>
-    <div class="alert alert-info"><?= $message ?></div>
+    <div class="alert alert-info">
+      <?= $message ?>
+    </div>
   <?php endif; ?>
 
   <form method="post">
     <div class="mb-3">
       <label class="form-label">Tên đăng nhập</label>
-      <input class="form-control" name="username" placeholder="Nhập username" required">
+      <input class="form-control" name="username" placeholder="Nhập username" required>
     </div>
     <div class="mb-3">
       <label class="form-label">Mật khẩu</label>
@@ -70,7 +72,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   </form>
 
   <div class="text-center mt-3">
-    <p>Đã có tài khoản? <a href="login.php">Đăng nhập</a></p>
+    <p>Đã có tài khoản? 
+      <a href="login.php">Đăng nhập</a>
+    </p>
   </div>
 </div>
 

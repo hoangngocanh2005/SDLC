@@ -81,7 +81,7 @@ $role = $_SESSION['user']['role'] ?? 'guest';
                         <?php elseif ($role === 'user'): ?>
                             <li class="nav-item">
                                 <a class="btn btn-outline-primary" href="orders.php">
-                                    <i class="fas fa-shopping-basket me-1"></i>Đơn hàng của tôi
+                                    <i></i>Đơn hàng của tôi
                                 </a>
                             </li>
                         <?php endif; ?>
@@ -93,12 +93,12 @@ $role = $_SESSION['user']['role'] ?? 'guest';
                     <?php else: ?>
                         <li class="nav-item">
                             <a class="btn btn-outline-warning" href="register.php">
-                                <i class="fas fa-user-plus me-1"></i>Register
+                                <i></i>Register
                             </a>
                         </li>
                         <li class="nav-item">
                             <a class="btn btn-outline-success" href="login.php">
-                                <i class="fas fa-sign-in-alt me-1"></i>Login
+                                <i></i>Login
                             </a>
                         </li>
                     <?php endif; ?>
@@ -207,7 +207,7 @@ $role = $_SESSION['user']['role'] ?? 'guest';
                         <i class="fas fa-utensils me-2"></i> NA Food
                     </h5>
                     <p class="text-muted">
-                        🍽 Giao đồ ăn nhanh, ngon và tiện lợi đến tận cửa nhà bạn. Kết nối bạn với hàng trăm nhà hàng uy tín mỗi ngày!
+                        Giao đồ ăn nhanh, ngon và tiện lợi đến tận cửa nhà bạn. Kết nối bạn với hàng trăm nhà hàng uy tín mỗi ngày!
                     </p>
                 </div>
 
@@ -224,7 +224,7 @@ $role = $_SESSION['user']['role'] ?? 'guest';
                 <!-- Liên hệ -->
                 <div class="col-md-4 mb-4">
                     <h6 class="text-dark fw-semibold mb-3">📞 Liên hệ</h6>
-                    <p class="text-muted mb-1"><i class="fas fa-phone-alt me-2"></i><strong>Hotline:</strong> 1900 123 456</p>
+                    <p class="text-muted mb-1"><i class="fas fa-phone-alt me-2"></i><strong>Hotline:</strong> 0865429508</p>
                     <p class="text-muted mb-1"><i class="fas fa-envelope me-2"></i><strong>Email:</strong> nafood@gmail.com</p>
                     <p class="text-muted mb-0"><i class="fas fa-map-marker-alt me-2"></i><strong>Địa chỉ:</strong> Cao Đẳng Anh Quốc BTEC FPT</p>
                 </div>
