@@ -23,20 +23,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   if ($name && $category && $price > 0 && $restaurant_id > 0) {
     $stmt = $pdo->prepare("INSERT INTO menu_items (name, category, price, description, img_url, restaurant_id) VALUES (?, ?, ?, ?, ?, ?)");
     $stmt->execute([$name, $category, $price, $description, $img_url, $restaurant_id]);
-    $message = 'Món ăn đã được thêm!';
+    $message = 'Dish has been added!';
   } else {
-    $message = 'Vui lòng điền đầy đủ và đúng thông tin.';
+    $message = 'Please fill in all required fields correctly.';
   }
 }
 ?>
 
-
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
-  <title>Thêm món ăn</title>
+  <title>Add New Dish</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <style>
     body {
@@ -53,10 +52,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 
 <body class="container mt-5">
-  <h3 class="mb-4 text-success">Thêm món ăn mới</h3>
+  <h3 class="mb-4 text-success">Add New Dish</h3>
 
   <?php if ($message): ?>
-    <div class="alert <?= str_contains($message, 'đã được thêm') ? 'alert-success' : 'alert-danger' ?>">
+    <div class="alert <?= str_contains($message, 'added') ? 'alert-success' : 'alert-danger' ?>">
       <?= $message ?>
     </div>
   <?php endif; ?>
@@ -64,42 +63,42 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <div class="form-box">
     <form method="post">
       <div class="mb-3">
-        <label class="form-label">Tên món ăn</label>
+        <label class="form-label">Dish Name</label>
         <input class="form-control" name="name" required>
       </div>
 
       <div class="mb-3">
-        <label class="form-label">Danh mục</label>
+        <label class="form-label">Category</label>
         <input class="form-control" name="category" required>
       </div>
 
       <div class="mb-3">
-        <label class="form-label">Giá (VNĐ)</label>
+        <label class="form-label">Price (VND)</label>
         <input type="number" class="form-control" name="price" required min="1000">
       </div>
 
       <div class="mb-3">
-        <label class="form-label">Mô tả</label>
+        <label class="form-label">Description</label>
         <textarea class="form-control" name="description" rows="3"></textarea>
       </div>
 
       <div class="mb-3">
-        <label class="form-label">URL hình ảnh</label>
+        <label class="form-label">Image URL</label>
         <input class="form-control" name="img_url">
       </div>
 
       <div class="mb-3">
-        <label class="form-label">Nhà hàng</label>
+        <label class="form-label">Restaurant</label>
         <select class="form-select" name="restaurant_id" required>
-          <option value="">-- Chọn nhà hàng --</option>
+          <option value="">-- Select Restaurant --</option>
           <?php foreach ($restaurants as $r): ?>
             <option value="<?= $r['id'] ?>"><?= htmlspecialchars($r['name']) ?></option>
           <?php endforeach; ?>
         </select>
       </div>
 
-      <button type="submit" class="btn btn-success">Lưu món ăn</button>
-      <a href="index.php" class="btn btn-outline-secondary ms-2">Về trang chủ</a>
+      <button type="submit" class="btn btn-success">Save Dish</button>
+      <a href="index.php" class="btn btn-outline-secondary ms-2">Back to Home</a>
     </form>
   </div>
 </body>

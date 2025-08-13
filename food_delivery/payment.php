@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // Tạo truy vấn UPDATE để cập nhật thông tin người nhận và trạng thái
         $sql = "UPDATE orders SET 
-                    status = 'Đã thanh toán',
+                    status = 'Paid',
                     payment_method = ?,
                     fullname = ?,
                     phone = ?,

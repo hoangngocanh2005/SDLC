@@ -1,9 +1,12 @@
 <?php
 require '../config.php';
-if(!isAdmin()){ header("Location: ../index.php"); exit;}
+if (!isAdmin()) {
+  header("Location: ../index.php");
+  exit;
+}
 ?>
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <title>Admin Dashboard</title>
@@ -21,16 +24,21 @@ if(!isAdmin()){ header("Location: ../index.php"); exit;}
         </div>
         <div class="card-body">
           <div class="list-group">
+            <!-- Liên kết đến trang quản lý người dùng -->
             <a href="manage_users.php" class="list-group-item list-group-item-action">
-              <i class="fas fa-users me-2"></i>Quản lý Users
+              <i class="fas fa-users me-2"></i>User Management
             </a>
+
+            <!-- Liên kết đến trang quản lý menu và nhà hàng -->
             <a href="manage_menu.php" class="list-group-item list-group-item-action">
-              <i class="fas fa-utensils me-2"></i>Quản lý Menu & Nhà hàng
+              <i class="fas fa-utensils me-2"></i>Menu & Restaurant Management
             </a>
           </div>
+
+          <!-- Nút quay về trang chính -->
           <div class="mt-3">
             <a href="../index.php" class="btn btn-outline-primary">
-              <i class="fas fa-home me-2"></i>Về trang chính
+              <i class="fas fa-home me-2"></i>Back to Home
             </a>
           </div>
         </div>

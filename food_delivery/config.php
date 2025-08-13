@@ -6,7 +6,7 @@ try {
     $pdo = new PDO('mysql:host=localhost;dbname=food_delivery;charset=utf8mb4', 'root', '');
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch (PDOException $e) {
-    die('Lỗi kết nối CSDL: ' . $e->getMessage());
+    die('Database connection error: ' . $e->getMessage());
 }
 
 // Kiểm tra quyền admin

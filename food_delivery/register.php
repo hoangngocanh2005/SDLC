@@ -2,6 +2,7 @@
 require 'config.php';
 $message = '';
 
+// Nếu có dữ liệu gửi lên (POST)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $u = $_POST['username'];
     $p = password_hash($_POST['password'], PASSWORD_DEFAULT);
@@ -10,18 +11,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt = $pdo->prepare("INSERT INTO users(username, password, role) VALUES(?, ?, ?)");
     try {
         $stmt->execute([$u, $p, $r]);
-        $message = "Đăng ký thành công! <a href='login.php'>Đăng nhập</a>";
+        $message = "Registration successful! <a href='login.php'>Login</a>";
     } catch (PDOException $e) {
-        $message = "Username đã tồn tại";
+        $message = "Username already exists";
     }
 }
 ?>
 
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Đăng ký</title>
+  <title>Register</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
   <style>
     body {
@@ -44,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
 
 <div class="register-form">
-  <h3 class="text-center mb-4">Đăng ký tài khoản</h3>
+  <h3 class="text-center mb-4">Create Account</h3>
 
   <?php if ($message): ?>
     <div class="alert alert-info">
@@ -54,26 +55,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
   <form method="post">
     <div class="mb-3">
-      <label class="form-label">Tên đăng nhập</label>
-      <input class="form-control" name="username" placeholder="Nhập username" required>
+      <label class="form-label">Username</label>
+      <input class="form-control" name="username" placeholder="Enter username" required>
     </div>
     <div class="mb-3">
-      <label class="form-label">Mật khẩu</label>
-      <input type="password" class="form-control" name="password" placeholder="Nhập password" required>
+      <label class="form-label">Password</label>
+      <input type="password" class="form-control" name="password" placeholder="Enter password" required>
     </div>
     <div class="mb-3">
-      <label class="form-label">Chọn vai trò</label>
+      <label class="form-label">Select role</label>
       <select class="form-select" name="role" required>
-        <option value="user" selected>Người dùng</option>
-        <option value="admin">Quản trị viên</option>
+        <option value="user" selected>User</option>
+        <option value="admin">Admin</option>
       </select>
     </div>
-    <button class="btn btn-success w-100">Đăng ký</button>
+    <button class="btn btn-success w-100">Register</button>
   </form>
 
   <div class="text-center mt-3">
-    <p>Đã có tài khoản? 
-      <a href="login.php">Đăng nhập</a>
+    <p>Already have an account? 
+      <a href="login.php">Login</a>
     </p>
   </div>
 </div>

@@ -45,15 +45,15 @@ if (!empty($_SESSION['cart'])) {
 ?>
 
 <!doctype html>
-<html>
+<html lang="en">
 <head>
-    <title>Giỏ hàng</title>
+    <title>Your Cart</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body class="container py-5">
     <h2 class="mb-4">
-        <i></i>Giỏ hàng của bạn
+        <i class="fas fa-shopping-cart me-2"></i>Your Shopping Cart
     </h2>
 
     <?php if ($items): ?>
@@ -61,11 +61,11 @@ if (!empty($_SESSION['cart'])) {
         <table class="table table-bordered align-middle text-center">
             <thead class="table-light">
                 <tr>
-                    <th><i></i>Món</th>
-                    <th><i></i>Số lượng</th>
-                    <th><i></i>Giá</th>
-                    <th><i></i>Tạm tính</th>
-                    <th><i></i>Thao tác</th>
+                    <th>Item</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Subtotal</th>
+                    <th>Action</th>
                 </tr>
             </thead>
             <tbody>
@@ -73,46 +73,46 @@ if (!empty($_SESSION['cart'])) {
                 <tr>
                     <td><strong><?= htmlentities($i['name']) ?></strong></td>
                     <td><?= $i['qty'] ?></td>
-                    <td><?= number_format($i['price'], 0) ?>đ</td>
-                    <td><?= number_format($i['subtotal'], 0) ?>đ</td>
+                    <td><?= number_format($i['price'], 0) ?>₫</td>
+                    <td><?= number_format($i['subtotal'], 0) ?>₫</td>
                     <td>
                         <form method="post" class="d-inline">
                             <input type="hidden" name="remove_id" value="<?= $i['id'] ?>">
                             <button type="submit" class="btn btn-sm btn-danger">
-                                <i></i>Xoá
+                                <i class="fas fa-trash-alt"></i> Remove
                             </button>
                         </form>
                     </td>
                 </tr>
                 <?php endforeach; ?>
                 <tr class="table-light">
-                    <td colspan="3" class="text-end"><strong><i></i>Tổng cộng:</strong></td>
-                    <td colspan="2"><strong><?= number_format($total, 0) ?>đ</strong></td>
+                    <td colspan="3" class="text-end"><strong>Total:</strong></td>
+                    <td colspan="2"><strong><?= number_format($total, 0) ?>₫</strong></td>
                 </tr>
             </tbody>
         </table>
         <div class="d-flex justify-content-between mt-4">
             <a href="index.php" class="btn btn-secondary">
-                <i></i>Tiếp tục mua
+                <i class="fas fa-arrow-left me-1"></i>Continue Shopping
             </a>
             <div>
                 <form method="post" class="d-inline">
                     <button type="submit" name="clear_cart" class="btn btn-outline-danger">
-                        <i></i>Huỷ giỏ hàng
+                        <i class="fas fa-times-circle me-1"></i>Clear Cart
                     </button>
                 </form>
                 <a href="checkout.php" class="btn btn-success">
-                    <i></i>Thanh toán
+                    <i class="fas fa-credit-card me-1"></i>Checkout
                 </a>
             </div>
         </div>
     </form>
     <?php else: ?>
         <div class="alert alert-warning text-center">
-            <i></i>Giỏ hàng của bạn đang trống.
+            <i class="fas fa-exclamation-circle me-1"></i>Your cart is currently empty.
         </div>
         <a href="index.php" class="btn btn-primary">
-            <i></i>Quay lại cửa hàng
+            <i class="fas fa-store me-1"></i>Back to Shop
         </a>
     <?php endif; ?>
 </body>

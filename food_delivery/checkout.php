@@ -10,6 +10,7 @@ try {
     $stmt = $pdo->query("SELECT * FROM menu_items WHERE id IN ($ids)");
     $items = $stmt->fetchAll();
     foreach($items as $i) $total += $i['price'] * $_SESSION['cart'][$i['id']];
+    $status = 'Paid';
     $stmt = $pdo->prepare("INSERT INTO orders(user_id,total) VALUES(?,?)");
     $stmt->execute([$_SESSION['user']['id'],$total]);
     $order_id = $pdo->lastInsertId();
@@ -23,5 +24,5 @@ try {
     header("Location: orders.php"); exit;
 } catch (Exception $e){
     $pdo->rollBack();
-    echo "Lỗi đặt đơn: ".$e->getMessage();
+    echo "Order error: ".$e->getMessage();
 }

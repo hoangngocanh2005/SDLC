@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>Đăng nhập</title>
+  <title>Login</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
@@ -45,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
   <div class="login-form">
     <h3 class="text-center mb-4">
-      <i></i>Đăng nhập
+      <i></i>Login
     </h3>
 
     <?php if ($message): ?>
@@ -57,26 +57,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <form method="post">
       <div class="mb-3">
         <label class="form-label">
-          <i></i>Tên đăng nhập
+          <i></i>User name
         </label>
-        <input class="form-control" name="username" placeholder="Nhập username" required>
+        <input class="form-control" name="username" placeholder="Enter username" required>
       </div>
       <div class="mb-3">
         <label class="form-label">
-          <i></i>Mật khẩu
+          <i></i>Password
         </label>
-        <input type="password" class="form-control" name="password" placeholder="Nhập password" required>
+        <input type="password" class="form-control" name="password" placeholder="Enter password" required>
       </div>
       <button class="btn btn-primary w-100">
-        <i></i>Đăng nhập
+        <i></i>Login
       </button>
     </form>
 
     <div class="text-center mt-3">
       <p>
-        <i></i>Chưa có tài khoản? 
+        <i></i>Don't have an account ?
         <a href="register.php">
-          <i></i>Đăng ký ngay
+          <i></i>Register
         </a>
       </p>
     </div>

@@ -22,7 +22,7 @@ if ($search !== '') {
 $foods = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 if (count($foods) === 0) {
-    echo "<p class='text-center'><i class='fas fa-search me-2'></i>Không tìm thấy món nào.</p>";
+    echo "<p class='text-center'><i class='fas fa-search me-2'></i>No items found.</p>";
 }
 
 foreach ($foods as $row) {
@@ -32,8 +32,8 @@ foreach ($foods as $row) {
     echo "<div class='col-md-8'>";
     echo "<div class='card-body'>";
     echo "<h5 class='card-title'><i class='fas fa-utensils me-2'></i>{$row['name']}</h5>";
-    echo "<p class='card-text'><i class='fas fa-store me-2'></i>Nhà hàng: {$row['restaurant']}</p>";
-    echo "<p class='card-text'><i class='fas fa-coins me-2'></i>Giá: " . number_format($row['price']) . "đ</p>";
+    echo "<p class='card-text'><i class='fas fa-store me-2'></i>Restaurant: {$row['restaurant']}</p>";
+    echo "<p class='card-text'><i class='fas fa-coins me-2'></i>Price: " . number_format($row['price']) . "đ</p>";
     echo "</div></div></div></div>";
 }
 ?>

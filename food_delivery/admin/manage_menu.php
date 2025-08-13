@@ -44,47 +44,47 @@ if (isset($_GET['edit'])) {
 }
 ?>
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
-    <title>Admin - Quản lý Menu</title>
+    <title>Admin - Menu Management</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body class="container py-4">
     <h2 class="mb-4">
-        <i class="fas fa-utensils me-2"></i>Quản lý Menu
+        <i class="fas fa-utensils me-2"></i>Menu Management
     </h2>
     <a href="dashboard.php" class="btn btn-secondary mb-3">
-        <i class="fas fa-arrow-left me-1"></i>← Quay lại Dashboard
+        <i class="fas fa-arrow-left me-1"></i>← Back to Dashboard
     </a>
 
     <!-- Form Thêm / Sửa -->
     <form method="post" class="card p-3 mb-4">
         <h4>
-            <i class="fas fa-edit me-2"></i><?= $editItem ? 'Sửa món ăn' : 'Thêm món ăn' ?>
+            <i class="fas fa-edit me-2"></i><?= $editItem ? 'Edit Menu Item' : 'Add Menu Item' ?>
         </h4>
         <input type="hidden" name="id" value="<?= $editItem['id'] ?? '' ?>">
         <div class="mb-2">
             <label class="form-label">
-                <i class="fas fa-tag me-1"></i>Tên món
+                <i class="fas fa-tag me-1"></i>Item Name
             </label>
             <input name="name" class="form-control" required value="<?= $editItem['name'] ?? '' ?>">
         </div>
         <div class="mb-2">
             <label class="form-label">
-                <i class="fas fa-list me-1"></i>Loại
+                <i class="fas fa-list me-1"></i>Category
             </label>
             <input name="category" class="form-control" value="<?= $editItem['category'] ?? '' ?>">
         </div>
         <div class="mb-2">
             <label class="form-label">
-                <i class="fas fa-coins me-1"></i>Giá (VNĐ)
+                <i class="fas fa-coins me-1"></i>Price (VND)
             </label>
             <input name="price" type="number" step="0.01" class="form-control" required value="<?= $editItem['price'] ?? '' ?>">
         </div>
         <div class="mb-2">
             <label class="form-label">
-                <i class="fas fa-store me-1"></i>Thuộc nhà hàng
+                <i class="fas fa-store me-1"></i>Belongs to Restaurant
             </label>
             <select name="restaurant_id" class="form-control" required>
                 <?php foreach ($restaurants as $r): ?>
@@ -95,11 +95,11 @@ if (isset($_GET['edit'])) {
             </select>
         </div>
         <button class="btn btn-primary" name="<?= $editItem ? 'update' : 'add' ?>">
-            <i class="fas fa-save me-1"></i><?= $editItem ? 'Cập nhật' : 'Thêm mới' ?>
+            <i class="fas fa-save me-1"></i><?= $editItem ? 'Update' : 'Add New' ?>
         </button>
         <?php if ($editItem): ?>
             <a href="manage_menu.php" class="btn btn-warning ms-2">
-                <i class="fas fa-times me-1"></i>Huỷ
+                <i class="fas fa-times me-1"></i>Cancel
             </a>
         <?php endif; ?>
     </form>
@@ -109,11 +109,11 @@ if (isset($_GET['edit'])) {
         <thead class="table-light">
             <tr>
                 <th><i class="fas fa-hashtag me-1"></i>#</th>
-                <th><i class="fas fa-utensils me-1"></i>Món</th>
-                <th><i class="fas fa-list me-1"></i>Loại</th>
-                <th><i class="fas fa-coins me-1"></i>Giá</th>
-                <th><i class="fas fa-store me-1"></i>Nhà hàng</th>
-                <th><i class="fas fa-cogs me-1"></i>Hành động</th>
+                <th><i class="fas fa-utensils me-1"></i>Item</th>
+                <th><i class="fas fa-list me-1"></i>Category</th>
+                <th><i class="fas fa-coins me-1"></i>Price</th>
+                <th><i class="fas fa-store me-1"></i>Restaurant</th>
+                <th><i class="fas fa-cogs me-1"></i>Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -126,10 +126,10 @@ if (isset($_GET['edit'])) {
                     <td><?= htmlentities($m['restaurant_name']) ?></td>
                     <td>
                         <a href="?edit=<?= $m['id'] ?>" class="btn btn-sm btn-warning">
-                            <i class="fas fa-edit me-1"></i>Sửa
+                            <i class="fas fa-edit me-1"></i>Edit
                         </a>
-                        <a href="?delete=<?= $m['id'] ?>" class="btn btn-sm btn-danger" onclick="return confirm('Bạn có chắc muốn xoá?')">
-                            <i class="fas fa-trash me-1"></i>Xoá
+                        <a href="?delete=<?= $m['id'] ?>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this item?')">
+                            <i class="fas fa-trash me-1"></i>Delete
                         </a>
                     </td>
                 </tr>
@@ -138,4 +138,3 @@ if (isset($_GET['edit'])) {
     </table>
 </body>
 </html>
-
